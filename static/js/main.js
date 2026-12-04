@@ -28,40 +28,55 @@ document.addEventListener('DOMContentLoaded', () => {
     chapters.forEach(chapter => chapterObserver.observe(chapter));
   }
 
-  // --- 3. Gallery Filters & Lightbox ---
+  // --- 3. Gallery Filters & Animation Control ---
   const filterChips = document.querySelectorAll('.filter-chip');
-  const allCards = Array.from(document.querySelectorAll('.orbit-card'));
+  const allOrbitCards = Array.from(document.querySelectorAll('.orbit-card'));
+  const allMobileCards = Array.from(document.querySelectorAll('.mobile-card'));
   const dialog = document.getElementById('gallery-dialog');
   const orbitWrapper = document.getElementById('orbit-wrapper');
-  let activeCards = [...allCards];
+  const mobileWrapper = document.getElementById('mobile-slider-wrapper');
+  
+  let activeOrbitCards = [...allOrbitCards];
 
+  // Intersection Observer to pause/play animations only when in view
+  const galleryContainer = document.getElementById('gallery-container');
+  const galleryObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        if (window.innerWidth > 768) orbitWrapper.style.animationPlayState = 'running';
+        else mobileWrapper.style.animationPlayState = 'running';
+      } else {
+        if (window.innerWidth > 768) orbitWrapper.style.animationPlayState = 'paused';
+        else mobileWrapper.style.animationPlayState = 'paused';
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  if (galleryContainer) galleryObserver.observe(galleryContainer);
+
+  // Dynamic Radius Calculation for Desktop Orbit
   function layoutOrbit() {
-    const total = activeCards.length;
+    const total = activeOrbitCards.length;
     if (total === 0) return;
     
-    // Calculate the angle between each card so they spread evenly
     const angleStep = 360 / total;
-    // Radius needs to be larger if there are more cards to prevent overlap
-    const radius = total > 5 ? 350 : 250; 
+    // Base radius depends on card width (380px). Ensure it expands if more cards.
+    // Formula: radius = (card_width) / (2 * tan(PI / n))
+    let radius = total === 1 ? 0 : total === 2 ? 150 : Math.round(400 / (2 * Math.tan(Math.PI / total)));
 
-    activeCards.forEach((card, index) => {
+    activeOrbitCards.forEach((card, index) => {
       const angle = index * angleStep;
-      // Apply the 3D transform
       card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
       card.style.display = 'block';
     });
 
-    // Hide inactive cards
-    allCards.forEach(card => {
-      if (!activeCards.includes(card)) {
-        card.style.display = 'none';
-      }
+    allOrbitCards.forEach(card => {
+      if (!activeOrbitCards.includes(card)) card.style.display = 'none';
     });
   }
 
-  if (filterChips.length > 0 && allCards.length > 0) {
-    // Initial layout
-    layoutOrbit();
+  if (filterChips.length > 0) {
+    layoutOrbit(); // Initial layout
 
     filterChips.forEach(chip => {
       chip.addEventListener('click', () => {
@@ -75,34 +90,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const filter = chip.dataset.filter;
 
-        // Filter cards
-        activeCards = allCards.filter(card => filter === 'all' || card.dataset.tag === filter);
-        
-        // Re-calculate positions
+        // 1. Filter Desktop Orbit
+        activeOrbitCards = allOrbitCards.filter(card => filter === 'all' || card.dataset.tag === filter);
         layoutOrbit();
-      });
-    });
 
-    // Lightbox opening
-    allCards.forEach(card => {
-      card.addEventListener('click', () => {
-        document.getElementById('dialog-img').src = card.dataset.img;
-        document.getElementById('dialog-title').textContent = card.dataset.title;
-        document.getElementById('dialog-tag').textContent = card.dataset.tag;
-        if (typeof dialog.showModal === "function") {
-          dialog.showModal();
-        } else {
-          alert("The dialog API is not supported in this browser.");
-        }
+        // 2. Filter Mobile Slider (just hide the non-matching ones)
+        allMobileCards.forEach(card => {
+          if (filter === 'all' || card.dataset.tag === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
       });
-    });
-
-    // Lightbox closing
-    document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) dialog.close();
     });
   }
+
+  // Lightbox opening (Attach to both desktop and mobile cards)
+  const allGalleryCards = document.querySelectorAll('.orbit-card, .mobile-card');
+  allGalleryCards.forEach(card => {
+    card.addEventListener('click', () => {
+      document.getElementById('dialog-img').src = card.dataset.img;
+      document.getElementById('dialog-title').textContent = card.dataset.title;
+      document.getElementById('dialog-tag').textContent = card.dataset.tag;
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+      } else {
+        alert("The dialog API is not supported in this browser.");
+      }
+    });
+  });
+
+  // Lightbox closing
+  document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
 
   // --- 4. Testimonials Center Focus Carousel ---
   const testTrack = document.getElementById('testimonials-track');

@@ -45,30 +45,29 @@
 .timeline-line { width: 2px; background: rgba(255,255,255,0.1); position: relative; }
 .timeline-progress { width: 2px; background: #138585; position: absolute; top: 0; left: 0; transition: height 0.4s ease; }
 
-/* ── GALLERY: ORBIT (DESKTOP) / SWIPE DECK (MOBILE) ── */
+/* ── GALLERY: ORBIT (DESKTOP) / AUTO-SLIDER (MOBILE) ── */
 
 #gallery-container {
   position: relative;
   width: 100%;
-  height: 600px; /* Default height for desktop orbit */
+  height: 600px; /* Default height for desktop */
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  perspective: 1200px; /* Gives the 3D depth */
+  perspective: 1400px; /* Deeper 3D perspective */
 }
 
 /* The rotating wrapper */
 .orbit-wrapper {
   position: relative;
-  width: 300px;
-  height: 200px;
+  width: 380px; /* Scaled up for larger screens */
+  height: 260px;
   transform-style: preserve-3d;
-  animation: orbit-spin 40s linear infinite;
-  transition: transform 0.5s ease;
+  animation: orbit-spin 45s linear infinite;
+  animation-play-state: paused; /* JS controls this */
 }
 
-/* The individual cards */
 .orbit-card {
   position: absolute;
   top: 0;
@@ -79,47 +78,58 @@
   cursor: pointer;
   border-radius: 0.75rem;
   overflow: hidden;
+  backface-visibility: hidden;
 }
 
-/* The keyframes that make it rotate */
 @keyframes orbit-spin {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(360deg); }
+  from { transform: rotateX(-5deg) rotateY(0deg); }
+  to { transform: rotateX(-5deg) rotateY(360deg); }
 }
 
-/* Pause animation on hover so users can inspect a card */
 #gallery-container:hover .orbit-wrapper {
   animation-play-state: paused;
 }
 
-/* ── MOBILE: SWIPE DECK ── */
+/* ── MOBILE: AUTO-SLIDER (Stacked Marquee) ── */
 @media (max-width: 768px) {
   #gallery-container {
-    height: auto;
-    overflow-x: auto;
-    display: flex;
-    justify-content: flex-start;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 2rem;
+    height: 350px; /* Fixed height for the slider */
+    overflow: hidden; /* Hide overflowing cards */
+    display: block; /* Remove flex centering */
     perspective: none;
   }
-  .orbit-wrapper {
+  .orbit-wrapper { display: none; }
+  
+  .mobile-slider-wrapper {
     display: flex;
-    gap: 1rem;
-    animation: none !important; /* Kill rotation on mobile */
-    transform: none !important;
-    padding: 0 1rem;
     width: max-content;
-    transform-style: flat;
+    animation: slide-mobile 25s linear infinite;
+    animation-play-state: paused; /* JS controls this */
   }
-  .orbit-card {
+
+  .mobile-slide-track {
+    display: flex;
+    gap: 0; /* No gap, we will use negative margins on cards */
+    padding-right: 1rem; /* Space before the duplicate set starts */
+  }
+
+  .mobile-card {
+    width: 75vw; /* Large mobile card */
+    flex-shrink: 0;
     position: relative;
-    flex: 0 0 85vw; /* Peek effect for next card */
-    height: auto;
-    scroll-snap-align: center;
-    transform: none !important;
-    transition: none;
+    z-index: 10;
+    transition: transform 0.3s;
+    margin-left: -4rem; /* Creates the stacked deck overlap */
+  }
+  
+  /* Alternate rotation for the stacked deck look */
+  .mobile-card:nth-child(odd) { transform: rotate(-2deg); }
+  .mobile-card:nth-child(even) { transform: rotate(2deg); }
+  .mobile-card:first-child { margin-left: 0; }
+
+  @keyframes slide-mobile {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Moves exactly one full set */
   }
 }
 
