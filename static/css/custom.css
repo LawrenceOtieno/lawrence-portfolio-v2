@@ -45,13 +45,41 @@
 .timeline-line { width: 2px; background: rgba(255,255,255,0.1); position: relative; }
 .timeline-progress { width: 2px; background: #138585; position: absolute; top: 0; left: 0; transition: height 0.4s ease; }
 
-/* ── Gallery Bento Grid ── */
-.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-.gallery-item.large { grid-column: span 2; grid-row: span 2; }
-@media (max-width: 768px) {
-  .gallery-grid { grid-template-columns: 1fr; }
-  .gallery-item.large { grid-column: span 1; grid-row: span 1; }
+/* ── Gallery Stacked Deck ── */
+#gallery-deck {
+  perspective: 1000px;
 }
+.deck-card {
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease, z-index 0s;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+.deck-card[data-pos="0"] {
+  z-index: 30;
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.deck-card[data-pos="1"] {
+  z-index: 20;
+  transform: translateY(14px) scale(0.96);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.deck-card[data-pos="2"] {
+  z-index: 10;
+  transform: translateY(28px) scale(0.92);
+  opacity: 0.4;
+  pointer-events: none;
+}
+.deck-card[data-pos="hidden"] {
+  z-index: 0;
+  transform: translateY(40px) scale(0.88);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Browser Frame styling for cards */
 .browser-frame { border-radius: 0.75rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 20px rgba(13,148,136,0.15); }
 .browser-dots { height: 24px; background: #0B3B3C; display: flex; align-items: center; padding: 0 10px; gap: 4px; }
 .browser-dot { width: 8px; height: 8px; border-radius: 50%; }

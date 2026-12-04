@@ -273,7 +273,7 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════
-     GALLERY
+     GALLERY (Stacked Deck)
      ═══════════════════════════════════════════════════════════════════ -->
 <section id="gallery" class="bg-paper-50 dark:bg-[#051820] border-t border-line dark:border-white/10 py-24 transition-colors duration-300">
   <div class="max-w-shell mx-auto px-6">
@@ -283,7 +283,7 @@
     </div>
 
     <!-- Filter Chips -->
-    <div class="flex flex-wrap justify-center gap-2 mb-10 reveal">
+    <div class="flex flex-wrap justify-center gap-2 mb-10 reveal" id="gallery-filters">
       <button class="filter-chip active bg-teal-900 text-white px-4 py-1.5 rounded-full text-sm font-semibold transition-colors" data-filter="all">All</button>
       <button class="filter-chip bg-white dark:bg-white/5 text-ink-500 dark:text-paper-100 border border-line dark:border-white/10 px-4 py-1.5 rounded-full text-sm font-semibold hover:border-teal-500 transition-colors" data-filter="Dashboards">Dashboards</button>
       <button class="filter-chip bg-white dark:bg-white/5 text-ink-500 dark:text-paper-100 border border-line dark:border-white/10 px-4 py-1.5 rounded-full text-sm font-semibold hover:border-teal-500 transition-colors" data-filter="Machine Learning">Machine Learning</button>
@@ -291,30 +291,34 @@
       <button class="filter-chip bg-white dark:bg-white/5 text-ink-500 dark:text-paper-100 border border-line dark:border-white/10 px-4 py-1.5 rounded-full text-sm font-semibold hover:border-teal-500 transition-colors" data-filter="Analytics">Analytics</button>
     </div>
 
-    <!-- Bento Grid -->
-    <div class="gallery-grid reveal" id="gallery-grid">
+    <!-- Deck Container -->
+    <div class="relative w-full max-w-lg mx-auto h-[400px] md:h-[450px] mb-8 reveal" id="gallery-deck">
       {% for g in gallery %}
-      <div class="gallery-item {% if loop.first %}large{% endif %} group cursor-pointer" data-tag="{{ g.tag }}" data-title="{{ g.title }}" data-img="{{ url_for('static', filename=g.img) }}">
-        <div class="browser-frame h-full bg-[#0B3B3C] flex flex-col">
-          <div class="browser-dots">
-            <div class="browser-dot bg-red-500/80"></div>
-            <div class="browser-dot bg-yellow-500/80"></div>
-            <div class="browser-dot bg-green-500/80"></div>
+      <div class="deck-card absolute inset-0 bg-white dark:bg-[#0B3B3C] rounded-2xl border border-line dark:border-white/10 shadow-2xl overflow-hidden cursor-pointer" data-tag="{{ g.tag }}" data-title="{{ g.title }}" data-img="{{ url_for('static', filename=g.img) }}">
+        <div class="browser-dots">
+           <div class="browser-dot bg-red-500/80"></div>
+           <div class="browser-dot bg-yellow-500/80"></div>
+           <div class="browser-dot bg-green-500/80"></div>
+        </div>
+        <div class="relative aspect-[16/10] bg-teal-900 w-full overflow-hidden">
+          <div class="absolute inset-0 flex items-center justify-center z-0">
+             <span class="text-white/30 text-xs px-4 text-center">Loading Asset...</span>
           </div>
-          <div class="relative overflow-hidden flex-grow aspect-[16/10]">
-             <div class="absolute inset-0 bg-teal-900/20 z-10 group-hover:bg-transparent transition-colors duration-300"></div>
-             <div class="absolute inset-0 flex items-center justify-center z-0 bg-teal-900 border border-white/5">
-                <span class="text-white/30 text-xs px-4 text-center">Loading Asset...</span>
-             </div>
-             <img src="{{ url_for('static', filename=g.img) }}" alt="{{ g.title }}" class="relative z-10 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" decoding="async" onerror="this.style.opacity='0';" />
-          </div>
-          <div class="p-4 bg-white dark:bg-[#0B3B3C] border-t border-line dark:border-white/10 flex justify-between items-center z-20">
-            <h3 class="font-display font-semibold text-teal-900 dark:text-white text-sm truncate pr-2">{{ g.title }}</h3>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-teal-500 bg-teal-500/10 px-2 py-0.5 rounded">{{ g.tag }}</span>
-          </div>
+          <img src="{{ url_for('static', filename=g.img) }}" alt="{{ g.title }}" class="relative z-10 w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.style.opacity='0';" />
+        </div>
+        <div class="p-4 bg-white dark:bg-[#0B3B3C] flex justify-between items-center relative z-20">
+          <h3 class="font-display font-semibold text-teal-900 dark:text-white text-sm truncate pr-2">{{ g.title }}</h3>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-teal-500 bg-teal-500/10 px-2 py-0.5 rounded">{{ g.tag }}</span>
         </div>
       </div>
       {% endfor %}
+    </div>
+
+    <!-- Controls -->
+    <div class="flex items-center justify-center gap-6 reveal">
+      <button id="gallery-prev" class="w-10 h-10 rounded-full border border-line dark:border-white/20 flex items-center justify-center text-ink-500 dark:text-white hover:bg-teal-500 hover:text-white hover:border-teal-500 transition-colors">←</button>
+      <span id="gallery-counter" class="font-display font-semibold text-ink-900 dark:text-white text-sm">1 / 7</span>
+      <button id="gallery-next" class="w-10 h-10 rounded-full border border-line dark:border-white/20 flex items-center justify-center text-ink-500 dark:text-white hover:bg-teal-500 hover:text-white hover:border-teal-500 transition-colors">→</button>
     </div>
 
     <div class="text-center mt-12 text-sm text-ink-500 dark:text-paper-100/50 italic reveal">
