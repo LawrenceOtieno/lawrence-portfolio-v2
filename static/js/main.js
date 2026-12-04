@@ -31,7 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- 3. Gallery Filters & Animation Control ---
   const filterChips = document.querySelectorAll('.filter-chip');
   const allOrbitCards = Array.from(document.querySelectorAll('.orbit-card'));
-  const allMobileCards = Array.from(document.querySelectorAll('.mobile-card'));
   const dialog = document.getElementById('gallery-dialog');
   const orbitWrapper = document.getElementById('orbit-wrapper');
   const mobileWrapper = document.getElementById('mobile-slider-wrapper');
@@ -60,8 +59,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (total === 0) return;
     
     const angleStep = 360 / total;
-    // Base radius depends on card width (380px). Ensure it expands if more cards.
-    // Formula: radius = (card_width) / (2 * tan(PI / n))
     let radius = total === 1 ? 0 : total === 2 ? 150 : Math.round(400 / (2 * Math.tan(Math.PI / total)));
 
     activeOrbitCards.forEach((card, index) => {
@@ -75,8 +72,37 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Rebuild the mobile slider HTML to ensure perfectly seamless looping after filtering
+  function rebuildMobileSlider(visibleCards) {
+    const trackHTML = visibleCards.map(card => {
+      return `<div class="mobile-card group" data-tag="${card.dataset.tag}" data-title="${card.dataset.title}" data-img="${card.dataset.img}">
+                ${card.innerHTML}
+              </div>`;
+    }).join('');
+    
+    mobileWrapper.innerHTML = `<div class="mobile-slide-track">${trackHTML}</div><div class="mobile-slide-track">${trackHTML}</div>`;
+    
+    // Reattach lightbox listeners to new elements
+    mobileWrapper.querySelectorAll('.mobile-card').forEach(card => {
+      attachLightbox(card);
+    });
+  }
+
+  const allGalleryCards = document.querySelectorAll('.orbit-card, .mobile-card');
+  function attachLightbox(card) {
+    card.addEventListener('click', () => {
+      document.getElementById('dialog-img').src = card.dataset.img;
+      document.getElementById('dialog-title').textContent = card.dataset.title;
+      document.getElementById('dialog-tag').textContent = card.dataset.tag;
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+      }
+    });
+  }
+
   if (filterChips.length > 0) {
-    layoutOrbit(); // Initial layout
+    layoutOrbit(); 
+    allGalleryCards.forEach(attachLightbox);
 
     filterChips.forEach(chip => {
       chip.addEventListener('click', () => {
@@ -94,32 +120,14 @@ document.addEventListener('DOMContentLoaded', () => {
         activeOrbitCards = allOrbitCards.filter(card => filter === 'all' || card.dataset.tag === filter);
         layoutOrbit();
 
-        // 2. Filter Mobile Slider (just hide the non-matching ones)
-        allMobileCards.forEach(card => {
-          if (filter === 'all' || card.dataset.tag === filter) {
-            card.style.display = 'block';
-          } else {
-            card.style.display = 'none';
-          }
-        });
+        // 2. Rebuild Mobile Slider
+        const visibleMobileCards = Array.from(document.querySelectorAll('.mobile-card')).filter(card => filter === 'all' || card.dataset.tag === filter);
+        // Remove duplicates for rebuilding
+        const uniqueVisibleCards = visibleMobileCards.filter((v, i, a) => a.findIndex(t => t.dataset.title === v.dataset.title) === i);
+        rebuildMobileSlider(uniqueVisibleCards);
       });
     });
   }
-
-  // Lightbox opening (Attach to both desktop and mobile cards)
-  const allGalleryCards = document.querySelectorAll('.orbit-card, .mobile-card');
-  allGalleryCards.forEach(card => {
-    card.addEventListener('click', () => {
-      document.getElementById('dialog-img').src = card.dataset.img;
-      document.getElementById('dialog-title').textContent = card.dataset.title;
-      document.getElementById('dialog-tag').textContent = card.dataset.tag;
-      if (typeof dialog.showModal === "function") {
-        dialog.showModal();
-      } else {
-        alert("The dialog API is not supported in this browser.");
-      }
-    });
-  });
 
   // Lightbox closing
   document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
