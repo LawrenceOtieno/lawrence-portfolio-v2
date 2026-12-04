@@ -75,26 +75,27 @@ document.addEventListener('DOMContentLoaded', () => {
   // ═══ 3b. MOBILE ONLY: stepped card carousel ═══════════════════════════
   // Centre card sits on top, neighbours peek out from behind on both sides.
   // It dwells, slides one card to the left with a quick motion blur, dwells again.
+  // Performance design: the slide itself is a CSS transition (runs on the GPU), and
+  // JS only wakes up once per step (no per-frame work, nothing running during the dwell).
   // Desktop never runs any of this (orbit above is untouched).
   const mobileMQ = window.matchMedia('(max-width: 768px)');
   const DWELL_MS = 1400;   // time each card rests in the centre
   const MOVE_MS = 450;     // slide duration
   const STEP_RATIO = 0.62; // card-to-card spacing as a fraction of card width
-  const MAX_BLUR = 3;      // px, peak motion blur mid-slide
+  const MOTION_BLUR = 2;   // px blur while sliding (set to 0 to switch the blur off entirely)
   const MIN_SLOTS = 6;     // cards are repeated until the loop has at least this many
+  const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 
   // Capture the original cards once (data + markup), then build the track from them
   const mobileSource = Array.from(document.querySelectorAll('#mobile-slider-wrapper .mobile-card')).map(card => ({
     tag: card.dataset.tag,
     title: card.dataset.title,
     img: card.dataset.img,
-    html: card.innerHTML.replace(/loading="lazy"/g, 'loading="eager"')
+    html: card.innerHTML
   }));
 
   let mobileInView = false;
-  const mc = { slots: [], n: 0, index: 0, pos: 0, from: 0, to: 0, t: 0, moving: false, raf: null, last: 0, cardW: 0 };
-
-  const easeInOutCubic = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const mc = { slots: [], dist: [], n: 0, index: 0, running: false, timers: [], cardW: 0 };
 
   function escapeAttr(str) {
     return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -105,64 +106,79 @@ document.addEventListener('DOMContentLoaded', () => {
     return ((d + n / 2) % n + n) % n - n / 2;
   }
 
-  function renderMobile(pos, motion) {
+  // Place every card for the given centre index. animate=true -> CSS transition does the work.
+  function layoutMobile(index, animate) {
     const n = mc.n;
     if (!n) return;
     if (!mc.cardW) mc.cardW = mc.slots[0].offsetWidth;
     const step = mc.cardW * STEP_RATIO;
-    const blur = motion * MAX_BLUR;
-    const filter = blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : '';
 
     for (let i = 0; i < n; i++) {
-      const d = wrapDist(i - pos, n);
+      const d = wrapDist(i - index, n);
+      const prev = mc.dist[i];
       const card = mc.slots[i];
-      card.style.transform = `translate3d(${(d * step).toFixed(2)}px, -50%, 0)`;
-      // Closest to centre = on top; on a tie the incoming (right-hand) card wins
+      // A card wrapping from far-left to far-right must jump instantly (it is off-screen both times)
+      const jumped = prev === undefined || Math.abs(d - prev) > 1.5;
+      const wasNear = prev !== undefined && Math.abs(prev) <= 2;
+      const isNear = Math.abs(d) <= 2;
+
+      card.style.transition = (animate && !jumped)
+        ? `transform ${MOVE_MS}ms ${EASE}, filter 180ms ease-out`
+        : 'none';
+      card.style.transform = `translate3d(${(d * step).toFixed(1)}px, -50%, 0)`;
+      // Closest to centre = on top; incoming (right-hand) card lands above the outgoing one
       card.style.zIndex = Math.round(1000 - Math.abs(d) * 100 + (d > 0 ? 1 : 0));
-      card.style.filter = filter;
+      // Cards far off-screen are not painted at all
+      card.style.visibility = (isNear || wasNear) ? '' : 'hidden';
+      mc.dist[i] = d;
     }
   }
 
-  function mobileFrame(now) {
-    mc.raf = requestAnimationFrame(mobileFrame);
-    const dt = Math.min(now - (mc.last || now), 50);
-    mc.last = now;
-    mc.t += dt;
+  function setMotionBlur(on) {
+    if (!MOTION_BLUR) return;
+    mc.slots.forEach((card, i) => {
+      const near = Math.abs(mc.dist[i]) <= 1.5;
+      card.style.filter = (on && near) ? `blur(${MOTION_BLUR}px)` : '';
+    });
+  }
 
-    if (mc.moving) {
-      const p = Math.min(mc.t / MOVE_MS, 1);
-      mc.pos = mc.from + (mc.to - mc.from) * easeInOutCubic(p);
-      renderMobile(mc.pos, Math.sin(Math.PI * p));
-      if (p >= 1) {
-        mc.moving = false;
-        mc.t = 0;
-        mc.index = mc.to % mc.n;
-        mc.pos = mc.index;
-        renderMobile(mc.pos, 0);
-      }
-    } else if (mc.t >= DWELL_MS) {
-      mc.moving = true;
-      mc.t = 0;
-      mc.from = mc.index;
-      mc.to = mc.index + 1;
-    }
+  function mobileStep() {
+    mobileWrapper.classList.add('is-moving');           // promotes layers only while sliding
+    mc.index = (mc.index + 1) % mc.n;
+    layoutMobile(mc.index, true);
+    setMotionBlur(true);
+    mc.timers.push(setTimeout(() => setMotionBlur(false), MOVE_MS * 0.5));
+    mc.timers.push(setTimeout(() => {
+      mobileWrapper.classList.remove('is-moving');
+      // hide anything that ended up far off-screen after the slide
+      mc.slots.forEach((card, i) => { if (Math.abs(mc.dist[i]) > 2) card.style.visibility = 'hidden'; });
+      scheduleMobileStep();
+    }, MOVE_MS + 40));
+  }
+
+  function scheduleMobileStep() {
+    if (!mc.running) return;
+    mc.timers.push(setTimeout(mobileStep, DWELL_MS));
   }
 
   function startMobileCarousel() {
-    if (!mobileMQ.matches || !mobileInView || document.hidden || mc.raf || mc.n < 2) return;
-    mc.cardW = 0;
-    mc.last = 0;
-    mc.raf = requestAnimationFrame(mobileFrame);
+    if (mc.running || !mobileMQ.matches || !mobileInView || document.hidden || dialog.open || mc.n < 2) return;
+    mc.running = true;
+    scheduleMobileStep();
   }
 
   function stopMobileCarousel() {
-    if (mc.raf) cancelAnimationFrame(mc.raf);
-    mc.raf = null;
-    mc.last = 0;
+    mc.running = false;
+    mc.timers.forEach(clearTimeout);
+    mc.timers = [];
+    mobileWrapper.classList.remove('is-moving');
+    setMotionBlur(false);
   }
 
   // Build the track for the given filter (re-used by the filter chips)
   function rebuildMobileSlider(filter) {
+    stopMobileCarousel();
+
     const visible = mobileSource.filter(c => filter === 'all' || c.tag === filter);
     let list = [...visible];
     if (visible.length > 1) {
@@ -176,11 +192,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     mc.slots = Array.from(mobileWrapper.querySelectorAll('.mobile-card'));
     mc.n = mc.slots.length;
-    mc.index = 0; mc.pos = 0; mc.t = 0; mc.moving = false; mc.cardW = 0;
-    mc.slots.forEach(card => attachLightbox(card));
+    mc.dist = [];
+    mc.index = 0;
+    mc.cardW = 0;
+    mc.slots.forEach(card => {
+      card.addEventListener('click', stopMobileCarousel); // pause while the lightbox is open
+      attachLightbox(card);
+    });
 
-    stopMobileCarousel();
-    renderMobile(0, 0);
+    layoutMobile(0, false);
     startMobileCarousel();
   }
 
@@ -195,14 +215,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Pause when the tab is hidden, re-measure on resize / rotation, switch cleanly across the breakpoint
+  // Pause when the tab is hidden or the lightbox is open; re-measure on resize / rotation
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stopMobileCarousel(); else startMobileCarousel();
   });
+  dialog.addEventListener('close', startMobileCarousel);
+  let mobileResizeTimer;
   window.addEventListener('resize', () => {
-    mc.cardW = 0;
-    if (mobileMQ.matches) { renderMobile(mc.pos, 0); startMobileCarousel(); }
-    else stopMobileCarousel();
+    clearTimeout(mobileResizeTimer);
+    mobileResizeTimer = setTimeout(() => {
+      mc.cardW = 0;
+      if (mobileMQ.matches) { layoutMobile(mc.index, false); startMobileCarousel(); }
+      else stopMobileCarousel();
+    }, 150);
   });
 
   rebuildMobileSlider('all');

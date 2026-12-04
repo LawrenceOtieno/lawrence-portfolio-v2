@@ -130,10 +130,15 @@
     margin-left: -35.5vw; /* centres the card; JS adds translateX for each card's slot */
     border-radius: 0.75rem;
     transform: translate3d(0, -50%, 0);
-    will-change: transform, filter;
     backface-visibility: hidden;
     cursor: pointer;
   }
+
+  /* GPU layers are only created while a slide is happening */
+  .mobile-slider-wrapper.is-moving .mobile-card { will-change: transform, filter; }
+
+  /* Lighter shadow on phones (the large soft shadow is expensive to repaint) */
+  .mobile-card .browser-frame { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
 }
 
 
