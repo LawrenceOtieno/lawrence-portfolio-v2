@@ -319,56 +319,29 @@
         {% endfor %}
       </div>
 
-      <!-- Mobile Auto-Slider Wrapper (Duplicated for seamless loop) -->
+      <!-- Mobile Stepped Carousel (cards are positioned & looped by main.js; one set only) -->
       <div class="mobile-slider-wrapper md:hidden" id="mobile-slider-wrapper">
-        <!-- First Set -->
-        <div class="mobile-slide-track">
-          {% for g in gallery %}
-          <div class="mobile-card group" data-tag="{{ g.tag }}" data-title="{{ g.title }}" data-img="{{ url_for('static', filename=g.img) }}">
-            <div class="browser-frame h-full bg-[#0B3B3C] flex flex-col shadow-2xl">
-              <div class="browser-dots">
-                <div class="browser-dot bg-red-500/80"></div>
-                <div class="browser-dot bg-yellow-500/80"></div>
-                <div class="browser-dot bg-green-500/80"></div>
+        {% for g in gallery %}
+        <div class="mobile-card group" data-tag="{{ g.tag }}" data-title="{{ g.title }}" data-img="{{ url_for('static', filename=g.img) }}">
+          <div class="browser-frame h-full bg-[#0B3B3C] flex flex-col shadow-2xl">
+            <div class="browser-dots">
+              <div class="browser-dot bg-red-500/80"></div>
+              <div class="browser-dot bg-yellow-500/80"></div>
+              <div class="browser-dot bg-green-500/80"></div>
+            </div>
+            <div class="relative overflow-hidden flex-grow aspect-[16/10]">
+              <div class="absolute inset-0 flex items-center justify-center z-0 bg-teal-900 border border-white/5">
+                <span class="text-white/30 text-xs px-4 text-center">Loading...</span>
               </div>
-              <div class="relative overflow-hidden flex-grow aspect-[16/10]">
-                <div class="absolute inset-0 flex items-center justify-center z-0 bg-teal-900 border border-white/5">
-                  <span class="text-white/30 text-xs px-4 text-center">Loading...</span>
-                </div>
-                <img src="{{ url_for('static', filename=g.img) }}" alt="{{ g.title }}" class="relative z-10 w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.style.opacity='0';" />
-              </div>
-              <div class="p-3 bg-white dark:bg-[#0B3B3C] flex justify-between items-center z-20">
-                <h3 class="font-display font-semibold text-teal-900 dark:text-white text-xs truncate pr-2">{{ g.title }}</h3>
-                <span class="text-[9px] font-bold uppercase tracking-wider text-teal-500 bg-teal-500/10 px-2 py-0.5 rounded">{{ g.tag }}</span>
-              </div>
+              <img src="{{ url_for('static', filename=g.img) }}" alt="{{ g.title }}" class="relative z-10 w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.style.opacity='0';" />
+            </div>
+            <div class="p-3 bg-white dark:bg-[#0B3B3C] flex justify-between items-center z-20">
+              <h3 class="font-display font-semibold text-teal-900 dark:text-white text-xs truncate pr-2">{{ g.title }}</h3>
+              <span class="text-[9px] font-bold uppercase tracking-wider text-teal-500 bg-teal-500/10 px-2 py-0.5 rounded">{{ g.tag }}</span>
             </div>
           </div>
-          {% endfor %}
         </div>
-        <!-- Duplicate Set for seamless loop -->
-        <div class="mobile-slide-track">
-          {% for g in gallery %}
-          <div class="mobile-card group" data-tag="{{ g.tag }}" data-title="{{ g.title }}" data-img="{{ url_for('static', filename=g.img) }}">
-            <div class="browser-frame h-full bg-[#0B3B3C] flex flex-col shadow-2xl">
-              <div class="browser-dots">
-                <div class="browser-dot bg-red-500/80"></div>
-                <div class="browser-dot bg-yellow-500/80"></div>
-                <div class="browser-dot bg-green-500/80"></div>
-              </div>
-              <div class="relative overflow-hidden flex-grow aspect-[16/10]">
-                <div class="absolute inset-0 flex items-center justify-center z-0 bg-teal-900 border border-white/5">
-                  <span class="text-white/30 text-xs px-4 text-center">Loading...</span>
-                </div>
-                <img src="{{ url_for('static', filename=g.img) }}" alt="{{ g.title }}" class="relative z-10 w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.style.opacity='0';" />
-              </div>
-              <div class="p-3 bg-white dark:bg-[#0B3B3C] flex justify-between items-center z-20">
-                <h3 class="font-display font-semibold text-teal-900 dark:text-white text-xs truncate pr-2">{{ g.title }}</h3>
-                <span class="text-[9px] font-bold uppercase tracking-wider text-teal-500 bg-teal-500/10 px-2 py-0.5 rounded">{{ g.tag }}</span>
-              </div>
-            </div>
-          </div>
-          {% endfor %}
-        </div>
+        {% endfor %}
       </div>
 
     </div>

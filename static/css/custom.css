@@ -101,52 +101,41 @@
   animation-play-state: paused;
 }
 
-/* ── MOBILE: CONTINUOUS HORIZONTAL SLIDER ── */
+/* ── MOBILE: STEPPED CARD CAROUSEL (centre card on top, neighbours peek from behind) ──
+   Positions, z-index and motion blur are driven by JS (see main.js, section 3b). */
 @media (max-width: 768px) {
   #gallery-container {
-    height: 350px;
+    height: 340px;
     overflow: hidden;
     display: block;
     perspective: none;
+    /* Bleed to the screen edges so neighbouring cards peek in from both sides */
+    width: calc(100% + 3rem);
+    margin-left: -1.5rem;
   }
   #gallery-container::before { display: none; } /* Remove spotlight on mobile */
   .orbit-wrapper { display: none; }
-  
-  .mobile-slider-wrapper {
-    display: flex;
-    width: max-content;
-    animation: slide-mobile 30s linear infinite;
-    animation-play-state: paused;
-  }
 
-  .mobile-slide-track {
-    display: flex;
-    align-items: center;
+  .mobile-slider-wrapper {
+    position: absolute;
+    inset: 0;
+    display: block;
   }
 
   .mobile-card {
-    width: 75vw;
-    flex-shrink: 0;
-    margin-right: -15vw; /* Negative margin creates the overlapping effect */
-    position: relative;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 71vw;
+    margin-left: -35.5vw; /* centres the card; JS adds translateX for each card's slot */
     border-radius: 0.75rem;
-    /* No transform, no rotation, just pure horizontal translation */
-  }
-
-  /* Ensure the incoming (right) card stacks on top of the outgoing (left) card */
-  .mobile-card:nth-child(1) { z-index: 1; }
-  .mobile-card:nth-child(2) { z-index: 2; }
-  .mobile-card:nth-child(3) { z-index: 3; }
-  .mobile-card:nth-child(4) { z-index: 4; }
-  .mobile-card:nth-child(5) { z-index: 5; }
-  .mobile-card:nth-child(6) { z-index: 6; }
-  .mobile-card:nth-child(7) { z-index: 7; }
-
-  @keyframes slide-mobile {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); } /* Loops exactly one track width */
+    transform: translate3d(0, -50%, 0);
+    will-change: transform, filter;
+    backface-visibility: hidden;
+    cursor: pointer;
   }
 }
+
 
 /* ── Testimonials Center Focus ── */
 .testimonial-card { transition: transform 0.5s, opacity 0.5s; scroll-snap-align: center; }

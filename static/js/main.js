@@ -43,10 +43,10 @@ document.addEventListener('DOMContentLoaded', () => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         if (window.innerWidth > 768) orbitWrapper.style.animationPlayState = 'running';
-        else mobileWrapper.style.animationPlayState = 'running';
+        else { mobileInView = true; startMobileCarousel(); }
       } else {
         if (window.innerWidth > 768) orbitWrapper.style.animationPlayState = 'paused';
-        else mobileWrapper.style.animationPlayState = 'paused';
+        else { mobileInView = false; stopMobileCarousel(); }
       }
     });
   }, { threshold: 0.1 });
@@ -72,23 +72,118 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Rebuild the mobile slider HTML to ensure perfectly seamless looping after filtering
-  function rebuildMobileSlider(visibleCards) {
-    const trackHTML = visibleCards.map(card => {
-      return `<div class="mobile-card group" data-tag="${card.dataset.tag}" data-title="${card.dataset.title}" data-img="${card.dataset.img}">
-                ${card.innerHTML}
-              </div>`;
-    }).join('');
-    
-    mobileWrapper.innerHTML = `<div class="mobile-slide-track">${trackHTML}</div><div class="mobile-slide-track">${trackHTML}</div>`;
-    
-    // Reattach lightbox listeners to new elements
-    mobileWrapper.querySelectorAll('.mobile-card').forEach(card => {
-      attachLightbox(card);
-    });
+  // ═══ 3b. MOBILE ONLY: stepped card carousel ═══════════════════════════
+  // Centre card sits on top, neighbours peek out from behind on both sides.
+  // It dwells, slides one card to the left with a quick motion blur, dwells again.
+  // Desktop never runs any of this (orbit above is untouched).
+  const mobileMQ = window.matchMedia('(max-width: 768px)');
+  const DWELL_MS = 1400;   // time each card rests in the centre
+  const MOVE_MS = 450;     // slide duration
+  const STEP_RATIO = 0.62; // card-to-card spacing as a fraction of card width
+  const MAX_BLUR = 3;      // px, peak motion blur mid-slide
+  const MIN_SLOTS = 6;     // cards are repeated until the loop has at least this many
+
+  // Capture the original cards once (data + markup), then build the track from them
+  const mobileSource = Array.from(document.querySelectorAll('#mobile-slider-wrapper .mobile-card')).map(card => ({
+    tag: card.dataset.tag,
+    title: card.dataset.title,
+    img: card.dataset.img,
+    html: card.innerHTML.replace(/loading="lazy"/g, 'loading="eager"')
+  }));
+
+  let mobileInView = false;
+  const mc = { slots: [], n: 0, index: 0, pos: 0, from: 0, to: 0, t: 0, moving: false, raf: null, last: 0, cardW: 0 };
+
+  const easeInOutCubic = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+
+  function escapeAttr(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   }
 
-  const allGalleryCards = document.querySelectorAll('.orbit-card, .mobile-card');
+  // Wrap a signed distance into [-n/2, n/2) so cards loop around the track
+  function wrapDist(d, n) {
+    return ((d + n / 2) % n + n) % n - n / 2;
+  }
+
+  function renderMobile(pos, motion) {
+    const n = mc.n;
+    if (!n) return;
+    if (!mc.cardW) mc.cardW = mc.slots[0].offsetWidth;
+    const step = mc.cardW * STEP_RATIO;
+    const blur = motion * MAX_BLUR;
+    const filter = blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : '';
+
+    for (let i = 0; i < n; i++) {
+      const d = wrapDist(i - pos, n);
+      const card = mc.slots[i];
+      card.style.transform = `translate3d(${(d * step).toFixed(2)}px, -50%, 0)`;
+      // Closest to centre = on top; on a tie the incoming (right-hand) card wins
+      card.style.zIndex = Math.round(1000 - Math.abs(d) * 100 + (d > 0 ? 1 : 0));
+      card.style.filter = filter;
+    }
+  }
+
+  function mobileFrame(now) {
+    mc.raf = requestAnimationFrame(mobileFrame);
+    const dt = Math.min(now - (mc.last || now), 50);
+    mc.last = now;
+    mc.t += dt;
+
+    if (mc.moving) {
+      const p = Math.min(mc.t / MOVE_MS, 1);
+      mc.pos = mc.from + (mc.to - mc.from) * easeInOutCubic(p);
+      renderMobile(mc.pos, Math.sin(Math.PI * p));
+      if (p >= 1) {
+        mc.moving = false;
+        mc.t = 0;
+        mc.index = mc.to % mc.n;
+        mc.pos = mc.index;
+        renderMobile(mc.pos, 0);
+      }
+    } else if (mc.t >= DWELL_MS) {
+      mc.moving = true;
+      mc.t = 0;
+      mc.from = mc.index;
+      mc.to = mc.index + 1;
+    }
+  }
+
+  function startMobileCarousel() {
+    if (!mobileMQ.matches || !mobileInView || document.hidden || mc.raf || mc.n < 2) return;
+    mc.cardW = 0;
+    mc.last = 0;
+    mc.raf = requestAnimationFrame(mobileFrame);
+  }
+
+  function stopMobileCarousel() {
+    if (mc.raf) cancelAnimationFrame(mc.raf);
+    mc.raf = null;
+    mc.last = 0;
+  }
+
+  // Build the track for the given filter (re-used by the filter chips)
+  function rebuildMobileSlider(filter) {
+    const visible = mobileSource.filter(c => filter === 'all' || c.tag === filter);
+    let list = [...visible];
+    if (visible.length > 1) {
+      // Repeat cards so the loop never shows a card popping in at the edge
+      while (list.length < MIN_SLOTS) list = list.concat(visible);
+    }
+
+    mobileWrapper.innerHTML = list.map(c =>
+      `<div class="mobile-card group" data-tag="${escapeAttr(c.tag)}" data-title="${escapeAttr(c.title)}" data-img="${escapeAttr(c.img)}">${c.html}</div>`
+    ).join('');
+
+    mc.slots = Array.from(mobileWrapper.querySelectorAll('.mobile-card'));
+    mc.n = mc.slots.length;
+    mc.index = 0; mc.pos = 0; mc.t = 0; mc.moving = false; mc.cardW = 0;
+    mc.slots.forEach(card => attachLightbox(card));
+
+    stopMobileCarousel();
+    renderMobile(0, 0);
+    startMobileCarousel();
+  }
+
   function attachLightbox(card) {
     card.addEventListener('click', () => {
       document.getElementById('dialog-img').src = card.dataset.img;
@@ -100,9 +195,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Pause when the tab is hidden, re-measure on resize / rotation, switch cleanly across the breakpoint
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopMobileCarousel(); else startMobileCarousel();
+  });
+  window.addEventListener('resize', () => {
+    mc.cardW = 0;
+    if (mobileMQ.matches) { renderMobile(mc.pos, 0); startMobileCarousel(); }
+    else stopMobileCarousel();
+  });
+
+  rebuildMobileSlider('all');
+
+  // Desktop orbit lightbox (unchanged behaviour)
+  const allOrbitLightboxCards = document.querySelectorAll('.orbit-card');
+
   if (filterChips.length > 0) {
     layoutOrbit(); 
-    allGalleryCards.forEach(attachLightbox);
+    allOrbitLightboxCards.forEach(attachLightbox);
 
     filterChips.forEach(chip => {
       chip.addEventListener('click', () => {
@@ -121,10 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
         layoutOrbit();
 
         // 2. Rebuild Mobile Slider
-        const visibleMobileCards = Array.from(document.querySelectorAll('.mobile-card')).filter(card => filter === 'all' || card.dataset.tag === filter);
-        // Remove duplicates for rebuilding
-        const uniqueVisibleCards = visibleMobileCards.filter((v, i, a) => a.findIndex(t => t.dataset.title === v.dataset.title) === i);
-        rebuildMobileSlider(uniqueVisibleCards);
+        rebuildMobileSlider(filter);
       });
     });
   }
