@@ -89,58 +89,109 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════
-     ABOUT SECTION (STICKY)
+     ABOUT SECTION (NEW DESIGN)
      ═══════════════════════════════════════════════════════════════════ -->
-<section id="about" class="bg-white dark:bg-[#051820] border-y border-line dark:border-white/10 py-24 transition-colors duration-300">
-  <div class="max-w-shell mx-auto px-6">
-    <div class="text-center mb-20 reveal">
-      <h2 class="font-display text-3xl md:text-4xl font-bold text-teal-900 dark:text-white">My Journey</h2>
-      <p class="text-ink-500 dark:text-paper-100/70 mt-4 max-w-xl mx-auto text-lg">How I bridge the gap between business needs, data architecture, and technical execution.</p>
+<section id="about" class="relative bg-[#F4F7F6] dark:bg-[#051820] py-24 transition-colors duration-300 overflow-hidden">
+  
+  <!-- Side Bands (from the visual) -->
+  <div class="absolute inset-y-0 left-0 w-6 md:w-16 lg:w-24 bg-[#B3CDD6] dark:bg-[#0B3B3C] opacity-40"></div>
+  <div class="absolute inset-y-0 right-0 w-6 md:w-16 lg:w-24 bg-[#B3CDD6] dark:bg-[#0B3B3C] opacity-40"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6 md:px-12 z-10">
+    
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+      <span class="text-teal-800 dark:text-teal-300 tracking-[0.2em] uppercase text-xs md:text-sm font-bold">
+        \\ About Expert \\
+      </span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-teal-900 dark:text-white">
+        Meet Me!
+      </h2>
     </div>
 
-    <div class="about-container grid md:grid-cols-2 gap-12 items-start">
-      <!-- Sticky Photo -->
-      <div class="about-sticky-photo hidden md:flex justify-center items-center p-4">
-        <div class="w-full max-w-sm aspect-[3/4] rounded-[3rem] overflow-hidden border-8 border-white dark:border-white/5 shadow-2xl relative">
-          <div class="absolute inset-0 bg-teal-900/20 z-10 mix-blend-overlay"></div>
-          <img src="{{ url_for('static', filename='images/lawrence-img.jpeg') }}" alt="Lawrence Otieno" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"/>
+    <!-- Main Grid -->
+    <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
+      
+      <!-- Left Column: Image Card -->
+      <div class="relative rounded-[2rem] overflow-hidden aspect-[4/5] shadow-2xl group w-full max-w-md mx-auto md:max-w-none">
+        
+        <!-- Top Left Icon -->
+        <div class="absolute top-6 left-6 z-20 w-10 h-10 rounded-full border border-white/40 bg-white/10 backdrop-blur-md flex items-center justify-center text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+        </div>
+
+        <!-- Image -->
+        <img src="{{ url_for('static', filename='images/lawrence-img.jpeg') }}" alt="Lawrence Otieno" class="absolute inset-0 w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"/>
+        
+        <!-- Bottom Gradient & Text Overlay -->
+        <div class="absolute inset-x-0 bottom-0 pt-32 pb-8 px-8 bg-gradient-to-t from-[#0B3B3C] via-[#0B3B3C]/80 to-transparent z-10 flex flex-col justify-end">
+          <h3 class="text-white font-display text-3xl md:text-4xl leading-tight mb-4 drop-shadow-lg">
+            Driven by data,<br>Powered by business.
+          </h3>
+          <div>
+            <span class="inline-block bg-white/20 backdrop-blur-md text-white px-4 py-1.5 rounded-full text-sm font-medium">
+              Lawrence
+            </span>
+          </div>
         </div>
       </div>
 
-      <!-- Scrolling Chapters -->
-      <div class="relative flex flex-col gap-12 py-4" id="about-chapters">
-        <!-- Progress Line -->
-        <div class="timeline-line hidden md:block absolute left-[-1.5rem] top-0 bottom-0">
-          <div class="timeline-progress" id="timeline-progress" style="height: 0%;"></div>
+      <!-- Right Column: Text Card -->
+      <div class="bg-white dark:bg-[#0B3B3C] rounded-[2rem] p-8 md:p-10 shadow-xl border border-line dark:border-white/10 w-full max-w-md mx-auto md:max-w-none">
+        
+        <!-- Greeting -->
+        <h3 class="text-xl font-bold text-teal-900 dark:text-white mb-4">Hello,</h3>
+        
+        <!-- Expandable Text Content -->
+        <div class="text-ink-500 dark:text-paper-100/80 leading-relaxed text-sm md:text-base space-y-4">
+          <p>
+            I'm Lawrence, a Technical Business Analyst in Nairobi who likes making work run smoother, whether that means a faster process or a clearer set of requirements.
+          </p>
+          <p>
+            I started out fascinated by how technology can make a business run better. That led me to a degree in Business Information Technology, and then into hands-on ICT support and service desk work. Fixing real problems for real people, using tools like Jira and ServiceNow, taught me how systems behave and how to find the root of a problem quickly.
+          </p>
+          
+          <!-- Hidden Content -->
+          <div id="about-more-text" class="hidden space-y-4 pt-2">
+            <p>
+              Over time I found I'm most useful where raw data meets business decisions. Today I use Python, SQL and Excel, along with other relevant tools, to build data products, analyse data, and turn messy logs and repeat tasks into clear insights and automated workflows. I also turn complex business needs into requirements that technical teams can build from.
+            </p>
+            <p>
+              Along the way, I've also picked up ETL data engineering skills, building the pipelines that move and prepare data so it's ready to use. I want to keep working on problems where good technology and clear thinking make a difference.
+            </p>
+          </div>
         </div>
 
-        <!-- Chapter 1 -->
-        <div class="about-chapter active transition-opacity duration-500">
-          <span class="text-orange-500 font-bold text-sm tracking-widest uppercase mb-2 block">Foundations</span>
-          <h3 class="font-display text-2xl font-bold text-teal-900 dark:text-white mb-4">Bridging Business &amp; Tech</h3>
-          <p class="text-ink-500 dark:text-paper-100/70 leading-relaxed">My journey began with a deep-seated fascination with how technology impacts day-to-day operational efficiency. Pursuing a degree in Business Information Technology allowed me to establish a robust framework for alignment between systems architecture and organizational needs.</p>
+        <!-- Read More Button -->
+        <button id="about-read-more" class="mt-4 text-teal-600 dark:text-teal-300 font-semibold text-sm hover:text-orange-500 transition-colors flex items-center gap-1 group">
+          <span>Read More</span>
+          <svg class="w-4 h-4 transition-transform group-hover:translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+
+        <!-- Social Icons -->
+        <div class="flex gap-3 mt-8">
+          <!-- WhatsApp -->
+          <a href="https://api.whatsapp.com/send?phone=254740616180" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-teal-50 dark:bg-white/5 border border-teal-100 dark:border-white/10 flex items-center justify-center text-teal-700 dark:text-teal-300 hover:bg-teal-600 hover:text-white transition-all duration-300">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="https://linkedin.com/in/lawrence-otieno-5b6b6212a" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-teal-50 dark:bg-white/5 border border-teal-100 dark:border-white/10 flex items-center justify-center text-teal-700 dark:text-teal-300 hover:bg-teal-600 hover:text-white transition-all duration-300">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <!-- Twitter -->
+          <a href="https://x.com/Otieno360" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-teal-50 dark:bg-white/5 border border-teal-100 dark:border-white/10 flex items-center justify-center text-teal-700 dark:text-teal-300 hover:bg-teal-600 hover:text-white transition-all duration-300">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
         </div>
 
-        <!-- Chapter 2 -->
-        <div class="about-chapter transition-opacity duration-500">
-          <span class="text-teal-500 font-bold text-sm tracking-widest uppercase mb-2 block">Core Expertise</span>
-          <h3 class="font-display text-2xl font-bold text-teal-900 dark:text-white mb-4">Infrastructure &amp; Operations</h3>
-          <p class="text-ink-500 dark:text-paper-100/70 leading-relaxed">Building upon my academic foundation, I spent several years specializing in ICT support and systems administration. Managing networks, utilizing tools like Jira and ServiceNow, and deploying infrastructure allowed me to sharpen my approach to process optimization and problem-solving.</p>
+        <!-- Bottom Section -->
+        <div class="mt-8 pt-8 border-t border-line dark:border-white/10">
+          <h4 class="font-display font-bold text-teal-900 dark:text-white text-lg mb-2">Why I Built This Website?</h4>
+          <p class="text-ink-500 dark:text-paper-100/80 text-sm leading-relaxed">
+            I built this portfolio to show my work in one place, from data products to automated workflows, so people can see what I do and not just read about it.
+          </p>
         </div>
 
-        <!-- Chapter 3 -->
-        <div class="about-chapter transition-opacity duration-500">
-          <span class="text-orange-500 font-bold text-sm tracking-widest uppercase mb-2 block">Evolution</span>
-          <h3 class="font-display text-2xl font-bold text-teal-900 dark:text-white mb-4">Data Analytics &amp; Automation</h3>
-          <p class="text-ink-500 dark:text-paper-100/70 leading-relaxed">To drive deeper value, my focus evolved toward transforming raw logs into structural insights. By integrating Python, SQL, and Excel workflows into analytics and pipeline development, I focus on automating repeatable data processes and mapping out complex business requirements.</p>
-        </div>
-
-        <!-- Chapter 4 -->
-        <div class="about-chapter transition-opacity duration-500">
-          <span class="text-teal-500 font-bold text-sm tracking-widest uppercase mb-2 block">Vision</span>
-          <h3 class="font-display text-2xl font-bold text-teal-900 dark:text-white mb-4">Continuous Excellence</h3>
-          <p class="text-ink-500 dark:text-paper-100/70 leading-relaxed">I am dedicated to tackling engineering challenges where technology scales seamlessly. Whether building efficient data workflows, setting up system integrations, or generating reproducible documentation, my goal is to deliver impactful, data-driven solutions.</p>
-        </div>
       </div>
     </div>
   </div>
@@ -256,11 +307,10 @@
       {% for c in companies %}
       <div class="reveal bg-white dark:bg-[#0B3B3C] border border-line dark:border-white/10 rounded-2xl p-6 flex flex-col items-center text-center hover:shadow-lift hover:-translate-y-1 transition-all duration-300">
         
-        <!-- Logo Area (Now full color with a subtle scale on hover) -->
-        <div class="h-20 w-full flex items-center justify-center mb-4">
+        <!-- Logo Area -->
+        <div class="h-20 w-full flex items-center justify-center mb-4 transition-all duration-300">
           <img src="{{ url_for('static', filename=c.logo) }}" alt="{{ c.name }} logo" class="max-h-16 max-w-[80%] object-contain transition-transform duration-300 hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           
-          <!-- Fallback if image is missing -->
           <div class="w-16 h-16 rounded-full bg-teal-500/10 flex items-center justify-center text-teal-700 dark:text-teal-300 font-bold text-xl hidden">
              {{ c.name[0] }}
           </div>
@@ -511,4 +561,25 @@
 <script src="{{ url_for('static', filename='js/contact.js') }}?v=1" defer></script>
 <script src="{{ url_for('static', filename='js/carousel.js') }}?v=1" defer></script>
 <script src="{{ url_for('static', filename='js/main.js') }}?v=1" defer></script>
+<script>
+  // Simple script to handle the About section Read More toggle
+  document.addEventListener('DOMContentLoaded', () => {
+    const readMoreBtn = document.getElementById('about-read-more');
+    const moreText = document.getElementById('about-more-text');
+    
+    if (readMoreBtn && moreText) {
+      readMoreBtn.addEventListener('click', () => {
+        const isHidden = moreText.classList.contains('hidden');
+        
+        if (isHidden) {
+          moreText.classList.remove('hidden');
+          readMoreBtn.innerHTML = '<span>Read Less</span><svg class="w-4 h-4 transition-transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>';
+        } else {
+          moreText.classList.add('hidden');
+          readMoreBtn.innerHTML = '<span>Read More</span><svg class="w-4 h-4 transition-transform group-hover:translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>';
+        }
+      });
+    }
+  });
+</script>
 {% endblock %}
