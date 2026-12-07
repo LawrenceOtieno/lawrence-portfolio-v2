@@ -142,7 +142,7 @@
       </p>
 
       <!-- Bio card -->
-      <div class="bg-white dark:bg-[#0B3B3C] rounded-2xl p-4 shadow-lg border border-line dark:border-white/10">
+      <div id="about-m-card" class="scroll-mt-24 bg-white dark:bg-[#0B3B3C] rounded-2xl p-4 shadow-lg border border-line dark:border-white/10">
         <h3 class="text-base font-bold text-teal-900 dark:text-white mb-1">Hello,</h3>
 
         <p id="about-m-bio" class="line-clamp-3 text-ink-500 dark:text-paper-100/80 text-sm leading-relaxed">
@@ -677,6 +677,15 @@
         mBtn.setAttribute('aria-expanded', String(expanded));
         mBtn.querySelector('span').textContent = expanded ? 'Read Less' : 'Read More';
         mBtn.querySelector('svg').classList.toggle('rotate-180', expanded);
+
+        // On collapse, keep the reader on the About section instead of
+        // letting the shrunken page land them on the next section.
+        if (!expanded) {
+          const card = document.getElementById('about-m-card');
+          if (card && card.getBoundingClientRect().top < 80) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
       });
     }
   });
