@@ -89,33 +89,22 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════
-     ABOUT SECTION 
+     ABOUT SECTION (NEW DESIGN)
      ═══════════════════════════════════════════════════════════════════ -->
 <section id="about" class="relative bg-[#F4F7F6] dark:bg-[#051820] py-24 transition-colors duration-300 overflow-hidden">
   
-  <!-- Side Bands (Desktop Only) -->
-  <div class="hidden md:block absolute inset-y-0 left-0 w-16 lg:w-24 bg-[#B3CDD6] dark:bg-[#0B3B3C] opacity-40"></div>
-  <div class="hidden md:block absolute inset-y-0 right-0 w-16 lg:w-24 bg-[#B3CDD6] dark:bg-[#0B3B3C] opacity-40"></div>
+  <!-- Side Bands (from the visual) -->
+  <div class="absolute inset-y-0 left-0 w-6 md:w-16 lg:w-24 bg-[#B3CDD6] dark:bg-[#0B3B3C] opacity-40"></div>
+  <div class="absolute inset-y-0 right-0 w-6 md:w-16 lg:w-24 bg-[#B3CDD6] dark:bg-[#0B3B3C] opacity-40"></div>
 
   <div class="relative max-w-6xl mx-auto px-6 md:px-12 z-10">
     
     <!-- Section Header -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
-      
-      <!-- Mobile: Arcade Style Header -->
-      <div class="flex items-center gap-3 md:hidden w-full">
-        <span class="text-[#00C2C7] tracking-[0.1em] uppercase text-sm font-bold">
-          ABOUT ME
-        </span>
-        <div class="h-[2px] w-12 bg-[#00C2C7]"></div>
-      </div>
-
-      <!-- Desktop: Original Header -->
-      <span class="hidden md:block text-teal-800 dark:text-teal-300 tracking-[0.2em] uppercase text-xs md:text-sm font-bold">
+      <span class="text-teal-800 dark:text-teal-300 tracking-[0.2em] uppercase text-xs md:text-sm font-bold">
         \\ About Expert \\
       </span>
-
-      <h2 class="font-display text-4xl md:text-5xl font-bold text-teal-900 dark:text-white mt-2 md:mt-0">
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-teal-900 dark:text-white">
         Meet Me!
       </h2>
     </div>
@@ -124,47 +113,31 @@
     <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
       
       <!-- Left Column: Image Card -->
-      <div class="relative w-full max-w-sm mx-auto md:max-w-none group">
+      <div class="relative rounded-[2rem] overflow-hidden aspect-[4/5] shadow-2xl group w-full max-w-md mx-auto md:max-w-none">
         
-        <!-- Mobile Floating Badges -->
-        <div class="absolute top-8 -left-2 md:left-4 z-20 bg-white/90 dark:bg-[#0B3B3C]/90 backdrop-blur-md border border-line dark:border-white/10 shadow-lg rounded-full py-2 px-4 flex items-center gap-2 transform -rotate-3 hover:rotate-0 transition-transform">
-          <span class="text-orange-500 text-lg leading-none">✦</span>
-          <span class="text-xs font-bold text-ink-900 dark:text-white">65k+ Views</span>
-        </div>
-        <div class="absolute top-24 -right-2 md:right-4 z-20 bg-white/90 dark:bg-[#0B3B3C]/90 backdrop-blur-md border border-line dark:border-white/10 shadow-lg rounded-full py-2 px-4 flex items-center gap-2 transform rotate-2 hover:rotate-0 transition-transform">
-          <div class="w-4 h-4 rounded-full border-2 border-teal-500 flex items-center justify-center">
-            <div class="w-1.5 h-1.5 rounded-full bg-teal-500"></div>
-          </div>
-          <span class="text-xs font-bold text-ink-900 dark:text-white">100% Data</span>
+        <!-- Top Left Icon -->
+        <div class="absolute top-6 left-6 z-20 w-10 h-10 rounded-full border border-white/40 bg-white/10 backdrop-blur-md flex items-center justify-center text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
         </div>
 
-        <!-- Image Mask (Arch on mobile, Rounded Rect on desktop) -->
-        <div class="relative rounded-t-[10rem] rounded-b-[2rem] md:rounded-[2rem] overflow-hidden aspect-[4/5] shadow-2xl bg-teal-900">
-          
-          <!-- Top Left Icon (Desktop Only) -->
-          <div class="hidden md:flex absolute top-6 left-6 z-20 w-10 h-10 rounded-full border border-white/40 bg-white/10 backdrop-blur-md items-center justify-center text-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-          </div>
-
-          <!-- Image -->
-          <img src="{{ url_for('static', filename='images/lawrence-img.jpeg') }}" alt="Lawrence Otieno" class="absolute inset-0 w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"/>
-          
-          <!-- Bottom Gradient & Text Overlay -->
-          <div class="absolute inset-x-0 bottom-0 pt-32 pb-6 px-6 md:pb-8 md:px-8 bg-gradient-to-t from-[#0B3B3C] via-[#0B3B3C]/80 to-transparent z-10 flex flex-col justify-end">
-            <h3 class="text-white font-display text-2xl md:text-4xl leading-tight mb-3 md:mb-4 drop-shadow-lg">
-              Driven by tech &amp; data,<br>Powered by business
-            </h3>
-            <div>
-              <span class="inline-block bg-white/20 backdrop-blur-md text-white px-3 py-1 md:px-4 md:py-1.5 rounded-full text-xs md:text-sm font-medium">
-                Lawrence
-              </span>
-            </div>
+        <!-- Image -->
+        <img src="{{ url_for('static', filename='images/lawrence-img.jpeg') }}" alt="Lawrence Otieno" class="absolute inset-0 w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"/>
+        
+        <!-- Bottom Gradient & Text Overlay -->
+        <div class="absolute inset-x-0 bottom-0 pt-32 pb-8 px-8 bg-gradient-to-t from-[#0B3B3C] via-[#0B3B3C]/80 to-transparent z-10 flex flex-col justify-end">
+          <h3 class="text-white font-display text-3xl md:text-4xl leading-tight mb-4 drop-shadow-lg">
+            Driven by tech &amp; data,<br>Powered by business
+          </h3>
+          <div>
+            <span class="inline-block bg-white/20 backdrop-blur-md text-white px-4 py-1.5 rounded-full text-sm font-medium">
+              Lawrence
+            </span>
           </div>
         </div>
       </div>
 
-      <!-- Right Column: Text Card (Transparent on Mobile, Card on Desktop) -->
-      <div class="w-full max-w-sm mx-auto md:max-w-none bg-transparent md:bg-white dark:bg-transparent md:dark:bg-[#0B3B3C] rounded-none md:rounded-[2rem] p-0 md:p-10 shadow-none md:shadow-xl border-0 md:border border-line dark:border-white/10">
+      <!-- Right Column: Text Card -->
+      <div class="bg-white dark:bg-[#0B3B3C] rounded-[2rem] p-8 md:p-10 shadow-xl border border-line dark:border-white/10 w-full max-w-md mx-auto md:max-w-none">
         
         <!-- Greeting -->
         <h3 class="text-xl font-bold text-teal-900 dark:text-white mb-4">Hello,</h3>
@@ -610,4 +583,3 @@
   });
 </script>
 {% endblock %}
-<!-- Reverting to the preferred About layout -->
