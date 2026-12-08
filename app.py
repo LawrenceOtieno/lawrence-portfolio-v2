@@ -101,6 +101,7 @@ testimonials = [
         "rating": 5,
         "initials": "SBA",
         "anonymous": True,
+        "avatar": "male",
     },
     {
         "name": "Anonymous",
@@ -110,6 +111,7 @@ testimonials = [
         "rating": 4.5,
         "initials": "DAE",
         "anonymous": True,
+        "avatar": "male",
     },
     {
         "name": "Kelly Otieno",
@@ -128,6 +130,7 @@ testimonials = [
         "rating": 3.5,
         "initials": "PM",
         "anonymous": True,
+        "avatar": "female",
     },
     {
         "name": "Lynn Ajema",

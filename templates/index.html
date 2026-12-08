@@ -533,19 +533,24 @@
         
         <!-- Photo -->
         <div class="flex justify-center mb-4">
-          <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-teal-500/50 bg-teal-700 flex items-center justify-center">
-            {% if t.anonymous %}
-              <!-- Custom SVG Silhouette for Anonymous -->
-              <div class="w-full h-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center">
-                <svg class="w-14 h-14 text-gray-500" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 4a4 4 0 100 8 4 4 0 000-8z" />
-                  <path d="M12 14c-4.42 0-8 2.01-8 4.5V21h16v-2.5c0-2.49-3.58-4.5-8-4.5z" />
-                </svg>
-              </div>
-            {% else %}
+          {% if t.anonymous %}
+            <!-- Anonymous silhouette avatar (male / female) -->
+            <svg class="h-24 w-auto" viewBox="136 55 328 385" role="img" aria-label="Anonymous reviewer avatar">
+              <defs><clipPath id="av-clip-{{ loop.index0 }}"><circle cx="300" cy="280" r="152"/></clipPath></defs>
+              <circle cx="300" cy="280" r="152" fill="#BFE3DE"/>
+              {% if t.avatar == 'female' %}
+              <path clip-path="url(#av-clip-{{ loop.index0 }})" d="M150 440 L170 385 C185 358 235 340 272 298 L328 298 C365 340 415 358 430 385 L450 440 Z" fill="#06283D"/>
+              <path d="M300 72 C252 72 222 108 221 160 C220 205 214 252 222 286 C232 300 252 298 262 290 L272 296 L272 302 L328 302 L328 296 L338 290 C348 298 368 300 378 286 C386 252 380 205 379 160 C378 108 348 72 300 72 Z" fill="#06283D" stroke="#BFE3DE" stroke-width="5" stroke-linejoin="round"/>
+              {% else %}
+              <path clip-path="url(#av-clip-{{ loop.index0 }})" d="M140 440 L160 380 C175 355 215 335 255 290 L336 290 C375 335 415 355 428 380 L450 440 Z" fill="#06283D"/>
+              <path d="M216 190 L216 140 C216 118 232 104 246 98 L250 88 L258 92 L266 80 L274 86 L284 70 L292 78 L300 69 L308 76 L316 72 L322 82 L332 78 L338 90 L348 92 L354 100 L360 96 L366 110 L370 132 L370 190 C376 192 378 202 375 213 C373 222 371 225 368 226 C366 250 352 268 336 276 L336 296 L255 296 L255 276 C238 268 224 250 222 226 C218 225 215 222 213 213 C211 202 213 192 216 190 Z" fill="#06283D" stroke="#BFE3DE" stroke-width="5" stroke-linejoin="round"/>
+              {% endif %}
+            </svg>
+          {% else %}
+            <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-teal-500/50 bg-teal-700 flex items-center justify-center">
               <img src="{{ url_for('static', filename=t.photo) }}" alt="Portrait of {{ t.name }}" class="w-full h-full object-cover" onerror="this.style.display='none';"/>
-            {% endif %}
-          </div>
+            </div>
+          {% endif %}
         </div>
 
         <!-- Stars -->
