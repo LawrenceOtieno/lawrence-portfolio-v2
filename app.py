@@ -76,6 +76,15 @@ testimonials = [
         "anonymous": False,
     },
     {
+        "name": "Aisha Amreliwalla",
+        "role": "Social Entrepreneur",
+        "company": "QNET",
+        "quote": "Interacting with Lawrence on a professional basis has been an absolute privilege. His outstanding work ethic and unwavering discipline set a high standard for everyone around him. Beyond his in-depth mastery of business concepts, what truly sets Lawrence apart is his remarkable ability to connect with clients—bringing warmth, clarity, and genuine care to every engagement. Any team or client would be fortunate to have someone so dedicated, knowledgeable, and personable in their corner.",
+        "rating": 4.5,
+        "photo": "images/testimonials/aisha-amreliwalla.png",
+        "anonymous": False,
+    },
+    {
         "name": "Norbert Oduor",
         "role": "Data Product Officer",
         "company": "ICEA Lion Group",
@@ -86,8 +95,8 @@ testimonials = [
     },
     {
         "name": "Purity Cherono",
-        "role": "Communications Specialist",
-        "company": "Lilt AI",
+        "role": "AI Linguist",
+        "company": "Premet Translators",
         "quote": "Demonstrated outstanding technical precision while documenting complex guidelines for our indigenous language AI models. A highly collaborative engineer who excelled at translating nuanced local variations into structured technical logic.",
         "rating": 5,
         "photo": "images/testimonials/purity-cherono.png",
@@ -140,6 +149,16 @@ testimonials = [
         "rating": 5,
         "photo": "images/testimonials/lynn-ajema.png",
         "anonymous": False,
+    },
+    {
+        "name": "Anonymous",
+        "role": "HR Manager",
+        "company": "Private",
+        "quote": "He is an exceptional professional with a strong work ethic and a truly passionate approach to his work. He is remarkably teachable, adaptable, and consistently target-oriented, always staying focused on delivering results. I was honored to cross paths with Mr. Otieno.",
+        "rating": 4.0,
+        "initials": "HRM",
+        "anonymous": True,
+        "avatar": "female",
     },
 ]
 
