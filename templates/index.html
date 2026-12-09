@@ -20,7 +20,7 @@
     </h1>
 
     <p class="hero-stagger stagger-3 text-paper-100/70 max-w-xl mx-auto mt-8 text-base md:text-lg leading-relaxed">
-      I'm Lawrence Otieno, a Technical Business Analyst & ETL Data Engineer building reliable data products, systems, and pipelines that solve real business problems.
+      I'm Lawrence Otieno, a Technical Business Analyst & Data Engineer building reliable data products, systems, and pipelines that solve real business problems.
     </p>
 
     <div class="hero-stagger stagger-4 flex flex-wrap justify-center gap-3 mt-10">
@@ -37,10 +37,21 @@
   <div class="border-t border-white/10 bg-teal-900/70 overflow-hidden">
     <div class="py-3 relative flex overflow-x-hidden group">
       <div class="animate-marquee whitespace-nowrap flex gap-12 text-sm text-teal-300/80 font-medium w-max group-hover:[animation-play-state:paused]">
+        <!-- First set -->
         <span>Python · SQL · Pandas · NumPy</span><span class="text-orange-500">•</span>
         <span>Power BI · Looker · Excel</span><span class="text-orange-500">•</span>
         <span>Streamlit · Plotly · Flask</span><span class="text-orange-500">•</span>
         <span>Airflow · Spark · APIs</span><span class="text-orange-500">•</span>
+        <span>AWS · Azure</span><span class="text-orange-500">•</span>
+        <span>ServiceNow · Jira · Confluence</span><span class="text-orange-500">•</span>
+        <span>Agile · Scrum · CBAP (in progress)</span><span class="text-orange-500">•</span>
+        
+        <!-- Second set (duplicated for seamless looping on wide screens) -->
+        <span>Python · SQL · Pandas · NumPy</span><span class="text-orange-500">•</span>
+        <span>Power BI · Looker · Excel</span><span class="text-orange-500">•</span>
+        <span>Streamlit · Plotly · Flask</span><span class="text-orange-500">•</span>
+        <span>Airflow · Spark · APIs</span><span class="text-orange-500">•</span>
+        <span>AWS · Azure</span><span class="text-orange-500">•</span>
         <span>ServiceNow · Jira · Confluence</span><span class="text-orange-500">•</span>
         <span>Agile · Scrum · CBAP (in progress)</span><span class="text-orange-500">•</span>
       </div>
@@ -521,13 +532,12 @@
     </div>
     <div class="hidden md:flex gap-4 reveal">
        <button id="prev-test" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors">←</button>
-       <span id="test-counter" class="flex items-center font-display font-semibold text-teal-300">1 / 11</span>
+       <span id="test-counter" class="flex items-center font-display font-semibold text-teal-300">1 / 9</span>
        <button id="next-test" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors">→</button>
     </div>
   </div>
 
   <div class="relative w-full max-w-shell mx-auto">
-    <!-- The spacers have been removed, and px-6 added to align the first card with the header -->
     <div id="testimonials-track" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide py-12 items-center px-6" style="scroll-behavior: smooth;">
       
       {% for t in testimonials %}
