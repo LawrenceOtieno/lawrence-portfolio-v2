@@ -526,17 +526,10 @@
     </div>
   </div>
 
-  <div class="relative w-full max-w-[90rem] mx-auto">
-    <!-- 
-      Adding spacer divs at the start and end ensures that the first and last cards 
-      can physically scroll to the center of the screen. 
-      max-w-[20vw] prevents massive gaps on ultra-wide screens.
-    -->
-    <div id="testimonials-track" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide py-12 items-center" style="scroll-behavior: smooth;">
+  <div class="relative w-full max-w-shell mx-auto">
+    <!-- The spacers have been removed, and px-6 added to align the first card with the header -->
+    <div id="testimonials-track" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide py-12 items-center px-6" style="scroll-behavior: smooth;">
       
-      <!-- Leading Spacer -->
-      <div class="shrink-0 w-[7.5vw] md:w-[calc(50%-190px)] max-w-[20vw]"></div>
-
       {% for t in testimonials %}
       <!-- Fixed h-[430px] ensures uniformity across all cards -->
       <div class="testimonial-card snap-center shrink-0 w-[85vw] md:w-[380px] h-[430px] bg-white/5 border border-white/10 rounded-2xl p-8 flex flex-col backdrop-blur-sm cursor-pointer" data-index="{{ loop.index0 }}">
@@ -584,9 +577,6 @@
         <p class="text-white/80 text-sm leading-relaxed text-center italic mt-2 overflow-y-auto scrollbar-hide flex-grow">"{{ t.quote }}"</p>
       </div>
       {% endfor %}
-
-      <!-- Trailing Spacer -->
-      <div class="shrink-0 w-[7.5vw] md:w-[calc(50%-190px)] max-w-[20vw]"></div>
       
     </div>
   </div>

@@ -278,15 +278,27 @@ document.addEventListener('DOMContentLoaded', () => {
       let closestCard = null;
       let minDistance = Infinity;
 
+      // Detect if we are at the absolute start or end of the scroll track
+      const isAtStart = testTrack.scrollLeft <= 10;
+      const isAtEnd = testTrack.scrollLeft + testTrack.offsetWidth >= testTrack.scrollWidth - 10;
+
+      if (isAtStart) {
+        closestCard = testCards[0];
+      } else if (isAtEnd) {
+        closestCard = testCards[testCards.length - 1];
+      } else {
+        testCards.forEach(card => {
+          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+          const distance = Math.abs(trackCenter - cardCenter);
+          
+          if (distance < minDistance) {
+            minDistance = distance;
+            closestCard = card;
+          }
+        });
+      }
+
       testCards.forEach(card => {
-        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-        const distance = Math.abs(trackCenter - cardCenter);
-        
-        if (distance < minDistance) {
-          minDistance = distance;
-          closestCard = card;
-        }
-        
         card.classList.remove('focused', 'dimmed');
         card.classList.add('dimmed');
       });
