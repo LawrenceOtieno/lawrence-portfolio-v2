@@ -79,7 +79,7 @@ testimonials = [
         "name": "Aisha Amreliwalla",
         "role": "Social Entrepreneur",
         "company": "QNET",
-        "quote": "Interacting with Lawrence on a professional basis has been an absolute privilege. His outstanding work ethic and unwavering discipline set a high standard for everyone around him. Beyond his in-depth mastery of business concepts, what truly sets Lawrence apart is his remarkable ability to connect with clients—bringing warmth, clarity, and genuine care to every engagement. Any team or client would be fortunate to have someone so dedicated, knowledgeable, and personable in their corner.",
+        "quote": "Interacting with Lawrence on a professional basis has been an absolute privilege. His outstanding work ethic, unwavering discipline, and deep mastery of business concepts set a high standard, while his warmth and clarity create genuine connections with clients on every engagement.",
         "rating": 4.5,
         "photo": "images/testimonials/aisha-amreliwalla.png",
         "anonymous": False,
