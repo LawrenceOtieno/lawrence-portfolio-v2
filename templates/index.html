@@ -688,7 +688,7 @@
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/ticker.js') }}?v=1" defer></script>
 <script src="{{ url_for('static', filename='js/contact.js') }}?v=1" defer></script>
-<script src="{{ url_for('static', filename='js/carousel.js') }}?v=1" defer></script>
+<script src="{{ url_for('static', filename='js/carousel.js') }}?v=2" defer></script>
 <script src="{{ url_for('static', filename='js/main.js') }}?v=1" defer></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
@@ -730,18 +730,6 @@
           }
         }
       });
-    }
-
-    // 2. Smart TV Carousel Fix (Prevents it from pausing on load due to artificial hover states)
-    const isTV = /SmartTV|Tizen|WebOS|AppleTV|GoogleTV|AndroidTV|HbbTV|Large Screen/i.test(navigator.userAgent);
-    if (isTV) {
-      const workCarousel = document.getElementById('work-carousel');
-      if (workCarousel) {
-        // Simulate a mouseleave event after a short delay to force the carousel to resume autoplay
-        setTimeout(() => {
-          workCarousel.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }));
-        }, 1000);
-      }
     }
   });
 </script>
