@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function stop() { clearInterval(timer); clearTimeout(idle); }
-  function start() { stop(); timer = setInterval(() => go(1), 4000); }
+  function start() { stop(); timer = setInterval(() => go(1), 6000); }
   function pauseForPointer() { stop(); idle = setTimeout(start, 3000); }
 
   track.addEventListener("mouseenter", pauseForPointer);
