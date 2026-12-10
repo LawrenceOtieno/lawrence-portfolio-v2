@@ -40,10 +40,46 @@ case_studies = [
 ]
 
 companies = [
-    {"name": "Kenya Power & Lighting Company (KPLC)", "city": "Nairobi", "country": "Kenya", "logo": "images/companies/kplc.png", "role": "IT Help Desk Support"},
-    {"name": "Kwick Credit", "city": "Nairobi", "country": "Kenya", "logo": "images/companies/kwick-credit.png", "role": "Data Analyst (Contract)"},
-    {"name": "Low-Income Financial Transformation (L-IFT)", "city": "Goes", "country": "Netherlands", "logo": "images/companies/l-ift.png", "role": "ICT Support"},
-    {"name": "Aesops Ke", "city": "Nairobi", "country": "Kenya", "logo": "images/companies/aesops-ke.png", "role": "Business Analyst"},
+    {
+        "name": "Aesops Ke", 
+        "city": "Nairobi", 
+        "country": "Kenya", 
+        "logo": "images/companies/aesops-ke.png", 
+        "role": "Business Analyst", 
+        "period": "March 2022 – Present"
+    },
+    {
+        "name": "Low-Income Financial Transformation (L-IFT)", 
+        "city": "Goes", 
+        "country": "Netherlands", 
+        "logo": "images/companies/l-ift.png", 
+        "role": "ICT Support – Service Solutions Consultant, Contract", 
+        "period": "October 2021 – February 2022"
+    },
+    {
+        "name": "Kwick Credit Limited", 
+        "city": "Nairobi", 
+        "country": "Kenya", 
+        "logo": "images/companies/kwick-credit.png", 
+        "role": "Junior ICT Officer", 
+        "period": "May 2020 – August 2021"
+    },
+    {
+        "name": "Kenya Power & Lighting Company (KPLC)", 
+        "city": "Nairobi", 
+        "country": "Kenya", 
+        "logo": "images/companies/kplc.png", 
+        "role": "ICT Help Desk Support, Internship", 
+        "period": "April 2019 – June 2019"
+    },
+    {
+        "name": "Upwork", 
+        "city": "Remote", 
+        "country": "", 
+        "logo": "images/companies/upwork.png", 
+        "role": "Technical Business Analyst & Data Engineer, Freelance, Part time", 
+        "period": "October 2023 – Present"
+    },
 ]
 
 gallery = [
