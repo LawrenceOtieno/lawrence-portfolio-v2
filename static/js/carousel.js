@@ -1,3 +1,9 @@
+// Calls onChange(true/false) as an element enters or leaves the screen
+function watchVisibility(el, onChange) {
+  if (!("IntersectionObserver" in window)) { onChange(true); return; }
+  new IntersectionObserver(entries => onChange(entries[entries.length - 1].isIntersecting), { threshold: 0.2 }).observe(el);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const track = document.getElementById("work-carousel");
   if (!track) return;
@@ -34,6 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentIndex = 0;
   let intervalId;
   let idleId;
+  let inView = false;
   const TOTAL_REAL_SLIDES = slides.length;
 
   // Update the transform position
@@ -46,6 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function startCarousel() {
     clearTimeout(idleId);
     clearInterval(intervalId);
+    if (!inView) return;
     intervalId = setInterval(() => {
       currentIndex++;
       updateSlidePosition(true);
@@ -79,9 +87,12 @@ document.addEventListener("DOMContentLoaded", () => {
   track.addEventListener("touchend", startCarousel, { passive: true });
   track.addEventListener("touchcancel", startCarousel, { passive: true });
 
-  // Initialize
+  // Initialize: play only while on screen
   updateSlidePosition(false);
-  startCarousel();
+  watchVisibility(track, visible => {
+    inView = visible;
+    if (visible) startCarousel(); else stopCarousel();
+  });
 });
 
 // Testimonials: same timing and easing as Selected Work, centred card in focus, endless loop
@@ -108,6 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let pos = n; // first card of the middle copy
   let timer, idle, snap, touchX = null;
+  let inView = false;
 
   function render(animate) {
     wrapper.style.transition = animate ? "transform " + EASING : "none";
@@ -139,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function stop() { clearInterval(timer); clearTimeout(idle); }
-  function start() { stop(); timer = setInterval(() => go(1), 6000); }
+  function start() { stop(); if (inView) timer = setInterval(() => go(1), 6000); }
   function pauseForPointer() { stop(); idle = setTimeout(start, 3000); }
 
   track.addEventListener("mouseenter", pauseForPointer);
@@ -161,5 +173,15 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", () => render(false));
 
   render(false);
-  start();
+  watchVisibility(track, visible => {
+    inView = visible;
+    if (visible) start(); else stop();
+  });
+});
+
+// Hero ticker and pulsing dot: pause while off screen
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".animate-marquee, .animate-pulse").forEach(el => {
+    watchVisibility(el.parentElement, visible => { el.style.animationPlayState = visible ? "" : "paused"; });
+  });
 });
