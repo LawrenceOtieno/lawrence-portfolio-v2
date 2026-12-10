@@ -83,3 +83,83 @@ document.addEventListener("DOMContentLoaded", () => {
   updateSlidePosition(false);
   startCarousel();
 });
+
+// Testimonials: same timing and easing as Selected Work, centred card in focus, endless loop
+document.addEventListener("DOMContentLoaded", () => {
+  const track = document.getElementById("testimonials-slider");
+  if (!track) return;
+  const originals = Array.from(track.querySelectorAll(".testimonial-card"));
+  const n = originals.length;
+  if (n < 2) return;
+
+  const counter = document.getElementById("test-counter");
+  const EASING = "850ms cubic-bezier(0.65, 0, 0.35, 1)";
+
+  // Three copies of the set, so there are always neighbours on both sides
+  const wrapper = document.createElement("div");
+  wrapper.className = "flex gap-6 items-center";
+  wrapper.style.position = "relative";
+  for (let copy = 0; copy < 3; copy++) {
+    originals.forEach(card => wrapper.appendChild(copy === 1 ? card : card.cloneNode(true)));
+  }
+  track.innerHTML = "";
+  track.appendChild(wrapper);
+  const cards = Array.from(wrapper.children);
+
+  let pos = n; // first card of the middle copy
+  let timer, idle, snap, touchX = null;
+
+  function render(animate) {
+    wrapper.style.transition = animate ? "transform " + EASING : "none";
+    cards.forEach((card, i) => {
+      card.style.transition = animate ? "" : "none";
+      card.classList.toggle("focused", i === pos);
+      card.classList.toggle("dimmed", i !== pos);
+    });
+    const card = cards[pos];
+    const x = card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2;
+    wrapper.style.transform = `translate3d(${-x}px, 0, 0)`;
+    if (counter) counter.textContent = `${(pos % n) + 1} / ${n}`;
+  }
+
+  // Jump invisibly back to the middle copy
+  function normalise() {
+    clearTimeout(snap);
+    if (pos >= n && pos < 2 * n) return;
+    pos = (pos % n) + n;
+    render(false);
+    void wrapper.offsetWidth; // apply the jump before the next animation
+  }
+
+  function go(step) {
+    normalise();
+    pos += step;
+    render(true);
+    snap = setTimeout(normalise, 880);
+  }
+
+  function stop() { clearInterval(timer); clearTimeout(idle); }
+  function start() { stop(); timer = setInterval(() => go(1), 4000); }
+  function pauseForPointer() { stop(); idle = setTimeout(start, 3000); }
+
+  track.addEventListener("mouseenter", pauseForPointer);
+  track.addEventListener("mousemove", pauseForPointer);
+  track.addEventListener("mouseleave", start);
+  track.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; stop(); }, { passive: true });
+  track.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    start();
+  }, { passive: true });
+  track.addEventListener("touchcancel", start, { passive: true });
+
+  cards.forEach((card, i) => card.addEventListener("click", () => { if (i !== pos) { go(i - pos); start(); } }));
+  [["prev-test", -1], ["next-test", 1]].forEach(([id, step]) => {
+    const button = document.getElementById(id);
+    if (button) button.addEventListener("click", () => { go(step); start(); });
+  });
+  window.addEventListener("resize", () => render(false));
+
+  render(false);
+  start();
+});

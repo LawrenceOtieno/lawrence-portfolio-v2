@@ -45,7 +45,7 @@ companies = [
         "city": "Nairobi", 
         "country": "Kenya", 
         "logo": "images/companies/aesops-ke.png", 
-        "role": "Business Analyst", 
+        "role": "Business Analyst, Full time", 
         "period": "March 2022 – Present"
     },
     {
@@ -61,7 +61,7 @@ companies = [
         "city": "Nairobi", 
         "country": "Kenya", 
         "logo": "images/companies/kwick-credit.png", 
-        "role": "Junior ICT Officer", 
+        "role": "Junior ICT Officer, Full time", 
         "period": "May 2020 – August 2021"
     },
     {

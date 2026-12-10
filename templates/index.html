@@ -63,6 +63,13 @@
      APPROACH SECTION
      ═══════════════════════════════════════════════════════════════════ -->
 <section id="approach" class="max-w-shell mx-auto px-6 py-20 dark:text-paper-50 transition-colors duration-300">
+  <style>
+    #approach article{background:#fff;border:1px solid #dbe6ee;border-top:4px solid #0D9488;border-radius:18px;box-shadow:0 10px 28px rgba(6,40,61,.08);padding:24px 20px;text-align:center}
+    #approach article > div{width:64px;height:64px;margin:0 auto 16px;border-radius:12px;font-size:28px}
+    #approach article h3{font-size:18px;font-weight:700;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #e6eef4}
+    .dark #approach article{background:#0B3B3C;border-color:rgba(255,255,255,.1);border-top-color:#0D9488}
+    .dark #approach article h3{border-bottom-color:rgba(255,255,255,.12)}
+  </style>
   <div class="text-center mb-14 reveal">
     <h2 class="font-display text-3xl md:text-4xl font-bold text-teal-900 dark:text-white">
       How I work
@@ -561,7 +568,7 @@
   </div>
 
   <div class="relative w-full max-w-shell mx-auto">
-    <div id="testimonials-track" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide py-12 items-center px-6" style="scroll-behavior: smooth;">
+    <div id="testimonials-slider" class="overflow-hidden py-12" style="touch-action: pan-y;">
       
       {% for t in testimonials %}
       <!-- Fixed h-[430px] ensures uniformity across all cards -->
@@ -688,7 +695,7 @@
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/ticker.js') }}?v=1" defer></script>
 <script src="{{ url_for('static', filename='js/contact.js') }}?v=1" defer></script>
-<script src="{{ url_for('static', filename='js/carousel.js') }}?v=2" defer></script>
+<script src="{{ url_for('static', filename='js/carousel.js') }}?v=3" defer></script>
 <script src="{{ url_for('static', filename='js/main.js') }}?v=1" defer></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
