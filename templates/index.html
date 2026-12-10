@@ -60,6 +60,76 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════
+     PROOF POINTS (LinkedIn / GitHub)
+     ═══════════════════════════════════════════════════════════════════ -->
+<section id="stats" aria-label="LinkedIn and GitHub figures" class="px-6 pt-8">
+  <style>
+    #stats .st-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:484px;margin:0 auto}
+    #stats .st-card{display:block;text-align:center;background:#fff;color:#06283D;border:1px solid #dbe6ee;border-top:4px solid #0D9488;border-radius:18px;padding:22px 16px 18px;box-shadow:0 10px 28px rgba(6,40,61,.08)}
+    #stats .st-card:hover{box-shadow:0 14px 34px rgba(6,40,61,.16)}
+    #stats .st-card:focus-visible{outline:3px solid #0D9488;outline-offset:3px}
+    #stats .st-num{display:block;font-size:36px;line-height:1.1;font-weight:700;color:#C2610C;font-variant-numeric:tabular-nums}
+    #stats .st-label{display:block;margin-top:8px;font-size:14px;font-weight:600}
+    #stats .st-link{display:block;margin-top:4px;font-size:12px;color:#0B7A70}
+    #stats .st-card:hover .st-link{text-decoration:underline}
+    .dark #stats .st-card{background:#0B3B3C;color:#fff;border-color:rgba(255,255,255,.1);border-top-color:#0D9488}
+    .dark #stats .st-num{color:#F5820D}
+    .dark #stats .st-link{color:#5eead4}
+    @media (max-width:600px){ #stats .st-list{grid-template-columns:1fr} }
+  </style>
+
+  <div class="st-list">
+    <a class="st-card reveal" href="https://www.linkedin.com/in/lawrence-otieno-5b6b6212a/" target="_blank" rel="noopener noreferrer"
+       aria-label="22K+ followers on LinkedIn. View profile (opens in a new tab)">
+      <span class="st-num font-display" data-count="22" data-suffix="K+">22K+</span>
+      <span class="st-label">Followers on LinkedIn</span>
+      <span class="st-link">View profile &rarr;</span>
+    </a>
+
+    <a class="st-card reveal" href="https://github.com/LawrenceOtieno" target="_blank" rel="noopener noreferrer"
+       aria-label="20+ repositories on GitHub. Explore code (opens in a new tab)">
+      <span class="st-num font-display" data-count="20" data-suffix="+">20+</span>
+      <span class="st-label">Repositories on GitHub</span>
+      <span class="st-link">Explore code &rarr;</span>
+    </a>
+  </div>
+
+  <script>
+    (() => {
+      const nums = document.querySelectorAll('#stats [data-count]');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          observer.unobserve(el); // count once only
+
+          const target = Number(el.dataset.count);
+          const duration = 1400;
+          let start;
+
+          const tick = (now) => {
+            start ??= now;
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(target * eased) + el.dataset.suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.6 });
+
+      nums.forEach((el) => {
+        el.textContent = '0' + el.dataset.suffix;
+        observer.observe(el);
+      });
+    })();
+  </script>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
      APPROACH SECTION
      ═══════════════════════════════════════════════════════════════════ -->
 <section id="approach" class="max-w-shell mx-auto px-6 py-20 dark:text-paper-50 transition-colors duration-300">
