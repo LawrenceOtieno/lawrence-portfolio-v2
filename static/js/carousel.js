@@ -103,6 +103,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const n = originals.length;
   if (n < 2) return;
 
+  // Always open on this person (centred, counter at 1); the others keep their order
+  const FIRST_NAME = "Newton Mbugua";
+  const first = originals.findIndex(card => card.querySelector("h4")?.textContent.includes(FIRST_NAME));
+  if (first > 0) originals.push(...originals.splice(0, first));
+  originals.forEach((card, i) => { card.dataset.index = i; });
+
   const counter = document.getElementById("test-counter");
   const EASING = "850ms cubic-bezier(0.65, 0, 0.35, 1)";
 

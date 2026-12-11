@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const DWELL_MS = 1400;   // time each card rests in the centre
   const MOVE_MS = 450;     // slide duration
   const STEP_RATIO = 0.62; // card-to-card spacing as a fraction of card width
-  const MOTION_BLUR = 2;   // px blur while sliding (set to 0 to switch the blur off entirely)
+  const MOTION_BLUR = 0;   // px blur while sliding (off: animating blur makes phones stutter)
   const MIN_SLOTS = 6;     // cards are repeated until the loop has at least this many
   const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const isNear = Math.abs(d) <= 2;
 
       card.style.transition = (animate && !jumped)
-        ? `transform ${MOVE_MS}ms ${EASE}, filter 180ms ease-out`
+        ? `transform ${MOVE_MS}ms ${EASE}`
         : 'none';
       card.style.transform = `translate3d(${(d * step).toFixed(1)}px, -50%, 0)`;
       // Closest to centre = on top; incoming (right-hand) card lands above the outgoing one
@@ -142,6 +142,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Load and decode the next few images while the track is resting, not mid-slide
+  function warmImages() {
+    mc.slots.forEach((card, i) => {
+      if (Math.abs(wrapDist(i - mc.index, mc.n)) > 3) return;
+      const img = card.querySelector('img');
+      if (!img || img.dataset.warm) return;
+      img.dataset.warm = '1';
+      img.loading = 'eager';
+      if (img.decode) img.decode().catch(() => {});
+    });
+  }
+
   function mobileStep() {
     mobileWrapper.classList.add('is-moving');           // promotes layers only while sliding
     mc.index = (mc.index + 1) % mc.n;
@@ -152,6 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileWrapper.classList.remove('is-moving');
       // hide anything that ended up far off-screen after the slide
       mc.slots.forEach((card, i) => { if (Math.abs(mc.dist[i]) > 2) card.style.visibility = 'hidden'; });
+      warmImages();
       scheduleMobileStep();
     }, MOVE_MS + 40));
   }
@@ -164,6 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function startMobileCarousel() {
     if (mc.running || !mobileMQ.matches || !mobileInView || document.hidden || dialog.open || mc.n < 2) return;
     mc.running = true;
+    warmImages();
     scheduleMobileStep();
   }
 
@@ -221,7 +235,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   dialog.addEventListener('close', startMobileCarousel);
   let mobileResizeTimer;
+  let lastWidth = window.innerWidth;
   window.addEventListener('resize', () => {
+    // Phones fire resize when the address bar shows or hides while scrolling; ignore those
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
     clearTimeout(mobileResizeTimer);
     mobileResizeTimer = setTimeout(() => {
       mc.cardW = 0;
