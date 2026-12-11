@@ -572,17 +572,25 @@
 <style>
 #gallery-wall{display:none}
 @media (min-width:768px){
+  /* Tablet and laptop only: borderless wall that is only as tall as its tiles */
+  #gallery{padding-top:4rem;padding-bottom:4rem}
+  #gallery #gallery-container{height:auto!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+  #gallery #gallery-container::before,#gallery #gallery-container::after{display:none}
   #orbit-wrapper{display:none!important}
-  #gallery-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:4px 4px 40px;position:relative}
-  .gw-tile{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#06283D;box-shadow:0 4px 14px rgba(6,40,61,.2);cursor:pointer}
-  .gw-tile:nth-child(even){top:28px}
-  .gw-tile img{width:100%;height:100%;object-fit:cover}
+  #gallery-wall{--cols:3;--gap:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);padding:4px;position:relative}
+  .gw-tile{position:relative;flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));aspect-ratio:16/10;padding:0;border:0;border-radius:8px;overflow:hidden;background:transparent;cursor:pointer}
+  /* hairline edge so light screenshots don't melt into the page */
+  .gw-tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(6,40,61,.12);pointer-events:none}
+  .dark .gw-tile::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+  .gw-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .25s}
+  .dark .gw-tile img{filter:brightness(.85)}
+  .dark .gw-tile:hover img,.dark .gw-tile:focus-visible img{filter:none}
   .gw-tile span{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:rgba(6,40,61,.92);color:#fff;font-size:.8rem;text-align:left;transform:translateY(101%);transition:transform .25s}
   .gw-tile:hover span,.gw-tile:focus-visible span{transform:none}
-  .gw-tile:focus-visible{outline:3px solid #F5820D}
+  .gw-tile:focus-visible{outline:3px solid #F5820D;outline-offset:2px}
   .gw-wait .gw-tile{opacity:0}
 }
-@media (min-width:1024px){ #gallery-wall{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1024px){ #gallery-wall{--cols:4}}
 </style>
 <script>
 (function(){
